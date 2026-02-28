@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taller TS Mecánica · Wilmer Sandoval</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, sans-serif;
+    }
+
+    :root {
+      --rojo: #c11f1f;
+      --gris: #2c3e50;
+      --blanco: #ffffff;
+      --amarillo: #f0b400;
+    }
+
+    body {
+      background: #f5f5f5;
+    }
+
+    header {
+      background: var(--gris);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: white;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: var(--rojo);
+    }
+
+    .menu {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .menu li a {
+      color: white;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    .menu li a:hover {
+      color: var(--rojo);
+    }
+    
+    /* BOTÓN QUIERO MI TARJETA */
+    .menu li a.btn-tarjeta {
+      background: var(--rojo);
+      color: white;
+      padding: 8px 15px;
+      border-radius: 50px;
+      font-weight: bold;
+      border: 2px solid var(--amarillo);
+    }
+    
+    .menu li a.btn-tarjeta:hover {
+      background: var(--amarillo);
+      color: var(--gris);
+    }
+
+    .hamburguesa {
+      display: none;
+      font-size: 30px;
+      color: white;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* HERO CON AUTO ROJO */
+    .hero {
+      max-width: 1200px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 3px solid var(--rojo);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-img {
+      width: 100%;
+      min-height: 350px;
+      background-size: cover;
+      background-position: center;
+      background-image: url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+      border-right: 3px solid var(--rojo);
+    }
+
+    .hero-content {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-content h1 {
+      font-size: 2.5rem;
+      color: var(--gris);
+      margin-bottom: 10px;
+    }
+
+    .hero-content h2 {
+      font-size: 1.8rem;
+      color: var(--rojo);
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      margin: 5px 0;
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      border: 2px solid var(--rojo);
+      font-size: 1.2rem;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    /* SECCIONES */
+    .seccion {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .seccion h2 {
+      color: var(--gris);
+      font-size: 2.2rem;
+      text-align: center;
+      border-bottom: 4px solid var(--rojo);
+      padding-bottom: 15px;
+      margin-bottom: 40px;
+    }
+
+    /* SERVICIOS */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      border-top: 5px solid var(--rojo);
+    }
+
+    .card h3 {
+      color: var(--gris);
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+    }
+
+    .card ul {
+      list-style: none;
+    }
+
+    .card li {
+      margin: 10px 0;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .card li::before {
+      content: "🔧";
+      position: absolute;
+      left: -5px;
+      color: var(--rojo);
+    }
+
+    /* QR SECTION */
+    .qr-section {
+      background: #fff0e0;
+      border-radius: 40px;
+      padding: 3rem;
+      border: 3px solid var(--rojo);
+    }
+
+    .qr-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .qr-container img {
+      max-width: 250px;
+      border-radius: 20px;
+      border: 4px solid var(--gris);
+    }
+
+    .qr-container h2 {
+      border-bottom: none;
+      color: var(--gris);
+    }
+
+    /* SECCIÓN QUIERO MI TARJETA */
+    .quiero-tarjeta {
+      background: linear-gradient(135deg, var(--gris) 0%, #1a2632 100%);
+      color: white;
+      border-radius: 40px;
+      padding: 50px;
+      text-align: center;
+      border: 4px solid var(--rojo);
+    }
+
+    .quiero-tarjeta h2 {
+      color: var(--amarillo);
+      border-bottom: none;
+      font-size: 2.5rem;
+    }
+
+    .quiero-tarjeta .btn {
+      background: var(--rojo);
+      color: white;
+      padding: 18px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.5rem;
+      display: inline-block;
+      margin: 20px 0;
+      border: 2px solid var(--amarillo);
+    }
+
+    /* CONTACTO */
+    .contacto-box {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      border: 3px solid var(--rojo);
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    footer {
+      background: var(--gris);
+      color: white;
+      text-align: center;
+      padding: 30px;
+      margin-top: 50px;
+      border-top: 5px solid var(--rojo);
+    }
+
+    @media (max-width: 768px) {
+      .hero, .qr-container, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .hamburguesa {
+        display: block;
+      }
+      .menu {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--gris);
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+        gap: 15px;
+      }
+      .menu.mostrar {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="logo">TALLER <span>TS MECÁNICA</span></div>
+    <button class="hamburguesa" id="menuBtn">☰</button>
+    <ul class="menu" id="menu">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#qr">QR</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="#quiero-mi-tarjeta" class="btn-tarjeta">💳 QUIERO MI TARJETA</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="hero-img"></div>
+    <div class="hero-content">
+      <h1>TALLER TS MECÁNICA</h1>
+      <h2>Wilmer Sandoval</h2>
+      <p>🔧 Mecánica automotriz en general</p>
+      <p>📍 Cúcuta, Norte de Santander</p>
+      <p>📱 318 034 5313</p>
+      <a href="https://wa.me/573244913371?text=Hola,%20vengo%20referido%20de%20Wilmer%20Sandoval%20del%20Taller%20TS%20Mecánica%20y%20quiero%20mi%20tarjeta%20digital" class="btn-whatsapp" target="_blank">📱 CONTACTAR (WhatsApp de Elis)</a>
+    </div>
+  </section>
+</main>
+
+<section id="servicios" class="seccion">
+  <h2>SERVICIOS ESPECIALIZADOS</h2>
+  <div class="grid-3">
+    <div class="card">
+      <h3>⚙️ MANTENIMIENTO</h3>
+      <ul>
+        <li>Cambio de aceite y filtros</li>
+        <li>Alineación y balanceo</li>
+        <li>Revisión de frenos</li>
+        <li>Suspensión y dirección</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🔧 REPARACIONES</h3>
+      <ul>
+        <li>Motor y transmisión</li>
+        <li>Sistema eléctrico</li>
+        <li>Aire acondicionado</li>
+        <li>Sistema de refrigeración</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🚗 DIAGNÓSTICO</h3>
+      <ul>
+        <li>Escáner computarizado</li>
+        <li>Revisión pre-venta</li>
+        <li>Chequeo general</li>
+        <li>Asesoría técnica</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="qr" class="seccion qr-section">
+  <div class="qr-container">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://tallerts.netlify.app/" alt="Código QR del Taller TS Mecánica">
+    <div>
+      <h2>📲 ESCANEA Y GUARDA</h2>
+      <p>Este código QR lleva directamente a la tarjeta digital del taller.</p>
+      <p style="color: var(--rojo); font-weight: bold;">¡Compártelo con tus contactos!</p>
+    </div>
+  </div>
+</section>
+
+<section id="quiero-mi-tarjeta" class="seccion quiero-tarjeta">
+  <h2>💳 ¿QUIERES UNA TARJETA DIGITAL ASÍ?</h2>
+  <p style="font-size: 1.3rem; margin: 20px 0;">Wilmer ya tiene la suya. Tú también puedes tener la tuya.</p>
+  <a href="https://wa.me/573244913371?text=Hola,%20vi%20la%20tarjeta%20del%20Taller%20TS%20Mecánica%20y%20quiero%20mi%20tarjeta%20digital" class="btn">🚀 QUIERO MI TARJETA YA</a>
+  <p style="margin-top: 20px;">📞 Contáctame: <strong>324 491 3371</strong> (Elis)</p>
+</section>
+
+<section id="contacto" class="seccion">
+  <h2>CONTACTO DIRECTO</h2>
+  <div class="contacto-box">
+    <p><strong>Wilmer Sandoval</strong></p>
+    <p>📱 318 034 5313</p>
+    <p>📍 Cúcuta, Norte de Santander</p>
+    <p>🔧 Mecánico automotriz</p>
+    <a href="https://wa.me/573180345313" class="btn-whatsapp" style="margin-top: 15px;">📱 WhatsApp del Taller</a>
+  </div>
+</section>
+
+<footer>
+  <p>Taller TS Mecánica · Wilmer Sandoval</p>
+  <p>🔧 Mecánica de vehículos en general</p>
+  <p>📱 <a href="tel:+573180345313" style="color: var(--amarillo);">318 034 5313</a></p>
+  <p style="margin-top: 20px;">🛠️ Tarjeta digital gestionada por <strong>NEGESTION</strong></p>
+  <p>📞 Contacta a Elis para tu tarjeta: <strong>324 491 3371</strong></p>
+</footer>
+
+<script>
+  const btn = document.getElementById('menuBtn');
+  const menu = document.getElementById('menu');
+
+  btn.addEventListener('click', () => {
+    menu.classList.toggle('mostrar');
+  });
+
+  document.querySelectorAll('.menu a').forEach(link => {
+    link.addEventListener('click', () => {
+      menu.classList.remove('mostrar');
+    });
+  });
+</script>
+
+</body>
+</html>
